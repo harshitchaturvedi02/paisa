@@ -163,4 +163,10 @@ This build removes the Home add-transaction card, removes Transfers from Activit
 - Service worker now fetches network requests with `cache:'no-store'` and pre-caches core files with `cache:'no-store'` requests, so GitHub Pages' 10-minute HTTP cache cannot keep serving an older app after a deploy. Network-first behaviour and offline cache fallback are unchanged.
 - Settings now shows `· v20` next to the privacy line so the loaded version is easy to verify.
 - Service-worker cache bumped to `paisa-static-v27`.
+
+## v21 colon-amount fallback + copy shared text
+- Normalises hidden OCR characters (zero-width/bidi/soft-hyphen/BOM), non-breaking/thin spaces and full-width colons before parsing shared text.
+- Adds a fallback for OCR-mangled amounts written as `Paid :38.00` (decimal number after a colon that is not a time) when the normal verb-based amount match does not fire.
+- The **Shared text received** box now shows up to 2000 characters and includes a **Copy shared text** button so the exact incoming shortcut text can be copied and shared for troubleshooting.
+- Settings version label updated to `· v21`; service-worker cache bumped to `paisa-static-v28`.
 - If no amount is present at all (for example a share that only says "Paid to Zomato via UPI"), Paisa still opens the Add form prefilled with a toast asking for the amount.

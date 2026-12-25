@@ -142,3 +142,11 @@ This build removes the Home add-transaction card, removes Transfers from Activit
 - The internal localStorage key remains `pocketspend-full-v1` on purpose so existing saved data on installed devices keeps working after the update — no re-import or migration is needed.
 - Service-worker cache is now `paisa-static-v23`; activation removes older `paisa-static-*` caches and legacy `pocketspend-static-*` caches.
 - Icons, share target, security hardening and all features are unchanged.
+
+## v19 share parser robustness (iOS Shortcuts)
+- iOS Shortcuts share-sheet flow now handles **double URL-encoded** shared text (Paisa decodes one extra layer when the incoming text still contains percent escapes).
+- Amount parsing additionally recognises UPI deep links (`am=` / `amount=` query parameters), bare amounts after "paid/sent/transferred/spent/debited/credited/received", "payment ..." amounts, and standalone amount lines (for screenshot OCR text where the rupee symbol is dropped).
+- UPI links also extract payee name from `pn=` (or VPA from `pa=`) so merchant/category detection works.
+- URL-encoded payee names are decoded safely; all shared text remains escaped on render and passes through existing validation.
+- Service-worker cache bumped to `paisa-static-v24`.
+- If no amount is present at all (for example a share that only says "Paid to Zomato via UPI"), Paisa still opens the Add form prefilled with a toast asking for the amount.

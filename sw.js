@@ -1,4 +1,4 @@
-const CACHE='paisa-static-v25';
+const CACHE='paisa-static-v26';
 const LEGACY_CACHE_PREFIX='pocketspend-static-';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});

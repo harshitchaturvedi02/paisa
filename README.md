@@ -150,4 +150,12 @@ This build removes the Home add-transaction card, removes Transfers from Activit
 - URL-encoded payee names are decoded safely; all shared text remains escaped on render and passes through existing validation.
 - When the amount is missing, the Add form now shows a small **Shared text received** box with the decoded text (escaped, max 500 chars) so you can see exactly what the shortcut passed.
 - Service-worker cache bumped to `paisa-static-v25`.
+
+## v20 BHIM / OCR share text fixes
+- Parses OCR-styled amounts after verbs with a colon, e.g. `Paid :38.00` (BHIM share text where `₹` was lost), without grabbing dates or times.
+- Extracts payee from **Banking Name / Beneficiary Name / Payee Name / Receiver Name** fields before generic "To UPI ID" text (e.g. `Palak General store` instead of `UPI`).
+- Date parser accepts ordinal day suffixes and 2-digit years: `24th Dec 26` → `2026-12-24`.
+- Adds `general store`, `kirana` and `provision` to the Food category keywords.
+- Share source selection now detects card payments: when the text mentions a card/UPI credit card and matches a saved card's bank (e.g. `SBI RUPAY CREDIT CARD` → SBI Card), the transaction is applied to that card's outstanding instead of the first bank account. Income still never selects a card.
+- Service-worker cache bumped to `paisa-static-v26`.
 - If no amount is present at all (for example a share that only says "Paid to Zomato via UPI"), Paisa still opens the Add form prefilled with a toast asking for the amount.

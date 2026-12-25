@@ -169,4 +169,9 @@ This build removes the Home add-transaction card, removes Transfers from Activit
 - Adds a fallback for OCR-mangled amounts written as `Paid :38.00` (decimal number after a colon that is not a time) when the normal verb-based amount match does not fire.
 - The **Shared text received** box now shows up to 2000 characters and includes a **Copy shared text** button so the exact incoming shortcut text can be copied and shared for troubleshooting.
 - Settings version label updated to `· v21`; service-worker cache bumped to `paisa-static-v28`.
+
+## v22 generic decimal amount fallback
+- Strips additional bidi/format control characters from shared text.
+- If no amount was matched by currency, verb, colon-decimal or bare-line patterns, scans for any standalone decimal number with two paise digits (e.g. `38.00`), skipping numbers inside dates, times and references. This catches OCR text where the label or colon around the amount is mangled.
+- Settings version label is now `· v22`; service-worker cache bumped to `paisa-static-v29`.
 - If no amount is present at all (for example a share that only says "Paid to Zomato via UPI"), Paisa still opens the Add form prefilled with a toast asking for the amount.

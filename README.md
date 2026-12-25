@@ -158,4 +158,9 @@ This build removes the Home add-transaction card, removes Transfers from Activit
 - Adds `general store`, `kirana` and `provision` to the Food category keywords.
 - Share source selection now detects card payments: when the text mentions a card/UPI credit card and matches a saved card's bank (e.g. `SBI RUPAY CREDIT CARD` → SBI Card), the transaction is applied to that card's outstanding instead of the first bank account. Income still never selects a card.
 - Service-worker cache bumped to `paisa-static-v26`.
+
+## v20.1 cache-busting update fix
+- Service worker now fetches network requests with `cache:'no-store'` and pre-caches core files with `cache:'no-store'` requests, so GitHub Pages' 10-minute HTTP cache cannot keep serving an older app after a deploy. Network-first behaviour and offline cache fallback are unchanged.
+- Settings now shows `· v20` next to the privacy line so the loaded version is easy to verify.
+- Service-worker cache bumped to `paisa-static-v27`.
 - If no amount is present at all (for example a share that only says "Paid to Zomato via UPI"), Paisa still opens the Add form prefilled with a toast asking for the amount.

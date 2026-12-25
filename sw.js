@@ -1,7 +1,7 @@
-const CACHE='paisa-static-v26';
+const CACHE='paisa-static-v27';
 const LEGACY_CACHE_PREFIX='pocketspend-static-';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(new URL(u,self.registration.scope).href,{cache:'no-store'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('paisa-static-')||k.startsWith(LEGACY_CACHE_PREFIX))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const req=e.request;
@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   if(url.origin!==self.location.origin)return;
   const cachePromise=caches.open(CACHE);
   const cachedPromise=cachePromise.then(cache=>cache.match(req,{ignoreSearch:req.mode==='navigate'}));
-  const net=fetch(req).then(res=>{
+  const net=fetch(req,{cache:'no-store'}).then(res=>{
     // Cache only successful, same-origin basic responses (never opaque/error responses).
     if(res&&res.ok&&res.type==='basic')cachePromise.then(cache=>cache.put(req,res.clone())).catch(()=>{});
     return res;
